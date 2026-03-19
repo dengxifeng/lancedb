@@ -1,5 +1,5 @@
 {
-  "name": "@lancedb/lancedb",
+  "name": "@dengxifeng/lancedb",
   "description": "LanceDB: A serverless, low-latency vector database for AI applications",
   "keywords": [
     "database",
@@ -28,6 +28,7 @@
         "aarch64-apple-darwin",
         "x86_64-unknown-linux-gnu",
         "aarch64-unknown-linux-gnu",
+        "riscv64-unknown-linux-gnu",
         "x86_64-unknown-linux-musl",
         "aarch64-unknown-linux-musl",
         "x86_64-pc-windows-msvc",
@@ -71,14 +72,22 @@
   "engines": {
     "node": ">= 18"
   },
-  "cpu": ["x64", "arm64"],
-  "os": ["darwin", "linux", "win32"],
+  "cpu": [
+    "x64",
+    "arm64",
+    "riscv64"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
   "scripts": {
     "artifacts": "napi artifacts",
     "build:debug": "napi build --platform --no-const-enum --dts ../lancedb/native.d.ts --js ../lancedb/native.js lancedb",
     "postbuild:debug": "shx mkdir -p dist && shx cp lancedb/*.node dist/",
     "build:release": "napi build --platform --no-const-enum --release --dts ../lancedb/native.d.ts --js ../lancedb/native.js dist/",
-    "postbuild:release": "shx mkdir -p dist && shx cp lancedb/*.node dist/",
+    "postbuild:release": "shx mkdir -p dist",
     "build": "npm run build:debug && npm run tsc",
     "build-release": "npm run build:release && npm run tsc",
     "tsc": "tsc -b",
@@ -98,8 +107,14 @@
     "reflect-metadata": "^0.2.2"
   },
   "optionalDependencies": {
-    "@huggingface/transformers": "^3.0.2",
-    "openai": "^4.29.2"
+    "@lancedb/lancedb-darwin-arm64": "0.26.2",
+    "@lancedb/lancedb-linux-x64-gnu": "0.26.2",
+    "@lancedb/lancedb-linux-arm64-gnu": "0.26.2",
+    "@dengxifeng/lancedb-linux-riscv64-gnu": "0.26.2",
+    "@lancedb/lancedb-linux-x64-musl": "0.26.2",
+    "@lancedb/lancedb-linux-arm64-musl": "0.26.2",
+    "@lancedb/lancedb-win32-x64-msvc": "0.26.2",
+    "@lancedb/lancedb-win32-arm64-msvc": "0.26.2"
   },
   "peerDependencies": {
     "apache-arrow": ">=15.0.0 <=18.1.0"
